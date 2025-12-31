@@ -1,55 +1,40 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report:
+Version change: 0.1.0 → 1.0.0
+Modified principles: All principles replaced with project-specific content
+Added sections: Core Principles (6 principles), Additional Constraints, Development Workflow
+Removed sections: Template placeholders
+Templates requiring updates: ✅ Updated - All placeholders have been replaced with specific content
+Follow-up TODOs: None
+-->
+# In-Memory Python Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### 1. Simplicity and Clarity (KISS Principle)
+Keep it Simple, Stupid: Favor straightforward, readable solutions over clever or complex ones. No over-engineering: Phase 1 is MVP – focus on core functionality only. Avoid unnecessary abstractions or external libraries.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### 2. Code Quality and Readability
+Follow PEP 8 style guidelines strictly. Use meaningful variable/function/class names. Include clear docstrings for modules, classes, and functions. Add inline comments only for non-obvious logic. Structure code modularly (separate modules for models, UI, and logic).
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### 3. Language and Tech Constraints
+Pure Python 3.10+ only (standard library only). No external dependencies (no pip installs). In-memory storage only: Use lists/dicts or simple classes. Console-based interface using input/print (no GUI or web).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### 4. Testing Standards
+Include comprehensive unit tests using unittest (standard library). Aim for 90%+ coverage on core logic. Tests must run without external setup. Include at least one integration test for the full console flow.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### 5. Error-handling and Robustness
+Graceful handling of invalid inputs (type errors, out-of-range, etc.). Validate all user inputs. Provide clear, user-friendly error messages.
 
-### [PRINCIPLE_6_NAME]
+### 6. User Experience (Console)
+Intuitive menu-driven interface. Clear prompts and feedback. Help/command list available. Exit gracefully (e.g., via "quit" or "exit").
 
+## Additional Constraints
+All specifications, plans, and implementations MUST align with this constitution. Every plan.md MUST include a "Constitution Compliance Check" section to verify adherence to these principles. The application must operate entirely in-memory with no file/database persistence. Support basic CRUD operations (Create, Read, Update, Delete) for todo items via a text-based menu interface.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Follow Spec-Driven Development practices with specifications, plans, and tasks documents. Create Prompt History Records (PHRs) for all significant development activities. Document architecturally significant decisions in Architecture Decision Records (ADRs) when appropriate. Maintain 90%+ test coverage on core logic with comprehensive unit and integration tests.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This constitution supersedes all other development practices for this project. All code reviews must verify compliance with these principles. Amendments require documentation, approval, and migration plan. The constitution version follows semantic versioning: MAJOR for backward incompatible changes, MINOR for new principles, PATCH for clarifications.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-31 | **Last Amended**: 2025-12-31

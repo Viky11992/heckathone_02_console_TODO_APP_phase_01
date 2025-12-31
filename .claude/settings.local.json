@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git fetch --all --prune)",
+      "Bash(pwsh -File \".specify/scripts/powershell/create-new-feature.ps1\" -Json \"# Project Specification - In-Memory Todo List Console App \\(Hackathon 2 - Phase 1\\)\n\n## Application Domain\nA simple console-based Todo List manager that allows users to create, view, update, and delete todo items. All data is stored in-memory only \\(lost on exit\\).\n\n## Functional Requirements\n\n### Core Features\n1. **Add Todo**  \n   - User can add a new todo item with title and optional description.\n   - Each todo gets a unique auto-increment ID.\n   - Default status: \"\"Pending\"\".\n\n2. **List Todos**  \n   - Display all todos in a numbered list.\n   - Show ID, Title, Status, and short description \\(if any\\).\n\n3. **Update Todo**  \n   - User can update title, description, or status \\(Pending ↔ Completed\\) by ID.\n\n4. **Delete Todo**  \n   - User can delete a todo by ID.\n\n5. **Mark as Completed/Pending**  \n   - Dedicated option or part of update to toggle status.\n\n### Menu Interface\n- Main menu with numbered options:\n  1. Add Todo\n  2. View All Todos\n  3. Update Todo\n  4. Delete Todo\n  5. Mark Todo as Completed/Pending\n  6. He\" -ShortName \"todo-list-console-app\" -Number 1)",
+      "Bash(pwsh -File \".specify/scripts/powershell/setup-plan.ps1\" -Json)",
+      "Bash(git rev-parse --git-dir)",
+      "Bash(python -m unittest discover tests/ -v)",
+      "Bash(python main.py)",
+      "Bash(python -m unittest tests.test_ui -v)",
+      "Bash(git add .)"
+    ]
+  }
+}
